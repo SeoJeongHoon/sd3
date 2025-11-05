@@ -1,19 +1,19 @@
-import {Outlet} from 'react-router';
+import {Link, Outlet} from 'react-router';
 export default function RootLayout({isLogin, name}: {isLogin: boolean, name: string}){
     if(isLogin){
         return(
             <>
-                <header>{name}님 환영합니다. <label>정보</label> <label>로그아웃</label></header>
+                <header>{name}님 환영합니다. <Link to='/Info'>정보</Link> <label>로그아웃</label></header>
                 <Outlet />
-                <footer><label>Home</label></footer>
+                <footer><Link to='/'>Home</Link></footer>
             </>
         );
     }
     return(
         <>
-            <header><label>회원가입</label> <label>로그인</label></header>
+            <header><Link to='/Signup'>회원가입</Link> <Link to='/Signin'>로그인</Link></header>
             <Outlet />
-            <footer>Home</footer>
+            <footer><Link to='/'>Home</Link></footer>
         </>
     );
 }
