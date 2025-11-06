@@ -66,3 +66,16 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  padding: 0 15px;
+  background-color: rgba(53, 56, 62, 0.05);
+  border: 1px solid #4f4f4f;
+  border-radius: 8px;
+  flex-shrink: 0;
+  font-size: 15px;
+}
