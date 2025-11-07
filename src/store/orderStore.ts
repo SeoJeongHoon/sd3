@@ -2,11 +2,14 @@ import {create} from 'zustand';
 interface OrderStoreState{
     dinners: string[];
     styles: string[];
-    detail: string[]
+    detail: string[];
+    orderlist: OrderBlock[];
+    addOrderlist: (neworder: Menu[]) =>void;
 }
-export const useOrderStore=create<OrderStoreState>((set, get)=>({
+export const useOrderStore=create<OrderStoreState>((set)=>({
     dinners: ['발렌타인', '프렌치', '잉글리시', '샴페인 축제'], 
     styles: ['심플', '그랜드', '디럭스'], 
-    detail: ['스테이크', '와인', '커피', '샐러드', '에그 스크램블', '베이컨', '빵', '샴페인', '바게트빵']
-    //set, get 추가 예정
-}))
+    detail: ['스테이크', '와인', '커피', '샐러드', '에그 스크램블', '베이컨', '빵', '샴페인', '바게트빵'],
+    orderlist: [],
+    addOrderlist: (neworder)=>{set((state)=>({...state, orderlist: [ ...state.orderlist, {id: new Date().getTime(), neworder}]}))}}))
+

@@ -1,16 +1,28 @@
 import {useState} from 'react';
 import {useOrderStore} from '../store/orderStore';
+import {useMainStore} from '../store/mainStore';
+import {useNavigate} from 'react-router';
 export default function Stock(){
     const detail=useOrderStore((state)=>state.detail);
-    const [stock, setStock]=useState([0, 0, 0, 0, 0, 0, 0, 0, 0]);
-    return(
-        <>
-            <h1>재고</h1>
-            <ul className='stockgrid'>
-                {detail.map((detail, index)=>(<li key={index} className='item'>{detail} 현재: {stock[index]} 예정: 0 <input type='text' name={detail}/> 총: {stock[index]}</li>))}
-            </ul>
-            <button>summit</button>
-        </>
-        //계산기에서 구조 따오기. 가로 5칸, 현재는 저장, 예정은 주문 목록에서 가져오든 따로 만들든, 총은 즉석 계산(입력값 반영)
-    )
+    const [stock, setStock]=useState([10, 10, 10, 10, 10, 10, 10, 10, 10]);
+    const isLogin=useMainStore((state)=>state.isLogin);
+    const isAdmin=useMainStore((state)=>state.isAdmin);
+    const navigate=useNavigate();
+    if(isLogin && isAdmin){
+        return(
+            <>
+                <h1>재고</h1>
+                <ul className='stockgrid'>
+                    {detail.map((detail, index)=>(<li key={index} className='item'>
+                        <label className='item s'>{detail}</label> <label className='item s'>현재: {stock[index]}</label> <label className='item s'>예정: 0</label> <label className='item s'><input type='text' name={detail}/></label> <label className='item s'>총: {stock[index]}</label></li>))}
+                </ul>
+                <button>summit</button>
+            </>
+        )
+    }
+    else{
+        return(
+            navigate('/')
+        );
+    }
 }

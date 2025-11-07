@@ -25,11 +25,14 @@ export default function Home(){
             </>
         );
     }
-    return(
-        <>
-            <h1>Home</h1>
-            <h1>비로그인 화면</h1>
-            <Link to='/Menu'>메뉴보기</Link>
-        </>
+    else{
+        return(
+            <>
+                <h1>Home</h1>
+                <h1>비로그인 화면</h1>
+                <Link to='/Menu'>메뉴보기</Link>
+            </>
     );
+    }
+    
 }

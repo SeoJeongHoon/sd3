@@ -6,15 +6,15 @@ export default function Menu(){
     return(
         <>
             <h1>디너</h1> 
-                <ul>
+                <ul className='h'>
                     {dinners.map((dinners, index)=>(<li key={index} className='item'>{dinners}</li>))}
                 </ul>
             <h1>스타일</h1>
-                <ul>
+                <ul className='h'>
                     {styles.map((styles, index)=>(<li key={index} className='item'>{styles}</li>))}
                 </ul>
             <h1>상세 메뉴</h1>
-                <ul>
+                <ul className='h'>
                     {detail.map((detail, index)=>(<li key={index} className='item'>{detail}</li>))}
                 </ul>
         </>

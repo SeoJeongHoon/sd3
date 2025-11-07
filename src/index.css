@@ -79,3 +79,12 @@ button:focus-visible {
   flex-shrink: 0;
   font-size: 15px;
 }
+
+.h { 
+    display: flex;
+    flex-direction: row; 
+}
+
+.stockgrid {
+    display: grid;
+}
