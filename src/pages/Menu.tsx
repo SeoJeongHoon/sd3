@@ -1,4 +1,8 @@
-export default function Menu({dinners, styles, detail}: {dinners: string[], styles: string[], detail: string[]}){
+import {useOrderStore} from '../store/orderStore';
+export default function Menu(){
+    const dinners=useOrderStore((state)=>state.dinners);
+    const styles=useOrderStore((state)=>state.styles);
+    const detail=useOrderStore((state)=>state.detail);
     return(
         <>
             <h1>디너</h1> 
@@ -14,5 +18,6 @@ export default function Menu({dinners, styles, detail}: {dinners: string[], styl
                     {detail.map((detail, index)=>(<li key={index} className='item'>{detail}</li>))}
                 </ul>
         </>
+        //클릭시 밑에 메뉴가 뜨도록. item은 가로정렬
     )
 }

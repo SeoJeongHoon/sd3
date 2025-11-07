@@ -1,5 +1,8 @@
 import {Link} from "react-router";
-export default function Home({isLogin, isAdmin}: {isLogin: boolean, isAdmin: boolean}){
+import {useMainStore} from '../store/mainStore';
+export default function Home(){
+    const isLogin=useMainStore((state)=>state.isLogin);
+    const isAdmin=useMainStore((state)=>state.isAdmin);
     if(isLogin){
         return(
             <>

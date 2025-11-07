@@ -1,5 +1,8 @@
 import {Link, Outlet} from 'react-router';
-export default function RootLayout({isLogin, name}: {isLogin: boolean, name: string}){
+import {useMainStore} from '../store/mainStore';
+export default function RootLayout(){
+    const name=useMainStore((state)=>state.name);
+    const isLogin=useMainStore((state)=>state.isLogin);
     if(isLogin){
         return(
             <>
