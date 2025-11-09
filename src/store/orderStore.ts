@@ -4,6 +4,7 @@ interface OrderStoreState{
     styles: string[];
     detail: string[];
     orderlist: OrderBlock[];
+    detaillist: side[];
     addOrderlist: (neworder: Menu[]) =>void;
 }
 export const useOrderStore=create<OrderStoreState>((set)=>({
@@ -11,5 +12,8 @@ export const useOrderStore=create<OrderStoreState>((set)=>({
     styles: ['심플', '그랜드', '디럭스'], 
     detail: ['스테이크', '와인', '커피', '샐러드', '에그 스크램블', '베이컨', '빵', '샴페인', '바게트빵'],
     orderlist: [],
-    addOrderlist: (neworder)=>{set((state)=>({...state, orderlist: [ ...state.orderlist, {id: new Date().getTime(), neworder}]}))}}))
+    detaillist: [] as side[],
+    addOrderlist: (neworder)=>{set((state)=>({...state, orderlist: [ ...state.orderlist, {id: new Date().getTime(), neworder}]}))}, 
+    })
+)
 

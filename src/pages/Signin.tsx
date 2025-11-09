@@ -4,7 +4,6 @@ import {useMainStore} from '../store/mainStore';
 //import {axiosInstance} from '../api/axiosInstance';
 //import axios from 'axios';
 export default function Signin(){
-    const isLogin=useMainStore((state)=>state.isLogin);
     const setLogin=useMainStore((state)=>state.setLogin);
     const navigate=useNavigate();
     const [email, setEmail]=useState('');
@@ -28,7 +27,6 @@ export default function Signin(){
         }
         */
     }
-    if(!isLogin){
        return(
             <>
                 <h1>로그인</h1>
@@ -39,10 +37,5 @@ export default function Signin(){
                 </form>
             </>
         );
-    }
-    else{
-        return(
-            navigate('/')
-        );
-    }
+
 }

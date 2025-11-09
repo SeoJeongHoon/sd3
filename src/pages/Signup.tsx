@@ -1,11 +1,9 @@
 import {useState} from 'react';
 import {useNavigate} from 'react-router';
-import {useMainStore} from '../store/mainStore';
 //import {axiosInstance} from '../api/axiosInstance';
 //import axios from 'axios';
 export default function Signup(){
     const navigate=useNavigate();
-    const isLogin=useMainStore((state)=>state.isLogin);
     const [username, setUsername]=useState('');
     const [email, setEmail]=useState('');
     const [password, setPassword]=useState('');
@@ -44,7 +42,6 @@ export default function Signup(){
         }
         */
     }
-    if(!isLogin){
         return(
             <>
                 <h1>회원가입</h1>
@@ -62,10 +59,5 @@ export default function Signup(){
                     </form>
             </>
         );
-    }
-    else{
-        return(
-            navigate('/')
-        );
-    }
+
 }
