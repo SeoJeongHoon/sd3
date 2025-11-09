@@ -3,7 +3,13 @@ import {useMainStore} from '../store/mainStore';
 export default function Home(){
     const isLogin=useMainStore((state)=>state.isLogin);
     const isAdmin=useMainStore((state)=>state.isAdmin);
+    const setAdmin=useMainStore((state)=>state.setAdmin);
+    const setNotAdmin=useMainStore((state)=>state.setNotAdmin);
     //const user=useMainStore((state)=>state.user);
+    const clickHandler=()=>{
+        if(isAdmin) setNotAdmin();
+        else setAdmin();
+    };
     if(isLogin){
         return(
             <>
@@ -23,6 +29,7 @@ export default function Home(){
                         <div><Link to='/Coupon'>쿠폰 관리</Link></div>
                     </>
                 )}
+                <div><button onClick={clickHandler} >change</button></div>
             </>
         );
     }

@@ -85,6 +85,6 @@ button:focus-visible {
     flex-direction: row; 
 }
 
-.stockgrid {
-    display: grid;
+.s {
+    width: 100px;
 }

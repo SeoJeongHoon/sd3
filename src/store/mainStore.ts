@@ -10,7 +10,8 @@ interface MainStoreState{
     isAdmin: boolean;
     setLoginT: ()=>void;
     setAdmin: ()=>void;
-    setLogoutT: ()=>void
+    setLogoutT: ()=>void;
+    setNotAdmin: ()=>void
 }
 export const useMainStore=create<MainStoreState>((set)=>({
     user: null, 
@@ -18,9 +19,11 @@ export const useMainStore=create<MainStoreState>((set)=>({
     setLogin: (user, accessToken)=>set({user, accessToken}),
     unsetLogin: ()=>set({user: null, accessToken: null}),
     name: '임시 이름',//user에 흡수 예정
-    isLogin: false, //user에 흡수 예정
+    isLogin: true, //user에 흡수 예정
     isAdmin: false,//user에 흡수 예정
     setLoginT: ()=> set({isLogin: true}),//setAuth에 흡수 예정
     setAdmin: ()=> set({isAdmin: true}),//setAuth에 흡수 예정
-    setLogoutT: ()=>set({isLogin: false})
+    setLogoutT: ()=>set({isLogin: false}),
+    setNotAdmin: ()=> set({isAdmin: false})
 }))
+
