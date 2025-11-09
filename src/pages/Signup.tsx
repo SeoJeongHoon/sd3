@@ -13,12 +13,14 @@ export default function Signup(){
     const [post, setPost]=useState('');
     const [card, setCard]=useState('');
     const [account, setAccount]=useState('');
-    const handleSignup=(e:React.FormEvent<HTMLFormElement>)=>{
+    const handleSignup=async (e:React.FormEvent<HTMLFormElement>)=>{
         e.preventDefault();
+        navigate('/Signin');
         /*
         try{
             //유효성검사
-            const{data}=await axiosInstance.post('/register', {username, email, password, number, address, post, card, account});
+            //const{data}=await axiosInstance.post('/register', {username, email, password, number, address, post, card, account});
+            const{data}=await axiosInstance.post('/register', {username, email, password});
             if(data){
                 alert('회원가입을 완료했습니다. \n로그인 후 이용해 주세요.');
                 setPassword('');
@@ -30,9 +32,9 @@ export default function Signup(){
                 setPost('');
                 setCard('');
                 setAccount('');
-                */
+                
                 navigate('/Signin');
-                /*
+                
             };
         } 
         catch(error){

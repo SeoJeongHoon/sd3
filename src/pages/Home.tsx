@@ -3,6 +3,7 @@ import {useMainStore} from '../store/mainStore';
 export default function Home(){
     const isLogin=useMainStore((state)=>state.isLogin);
     const isAdmin=useMainStore((state)=>state.isAdmin);
+    //const user=useMainStore((state)=>state.user);
     if(isLogin){
         return(
             <>

@@ -5,6 +5,7 @@ export default function UnsignLayout(){
     const navigate=useNavigate();
     const [show, setShow]=useState(false);
     const isLogin=useMainStore((state)=>state.isLogin);
+    //const user=useMainStore((state)=>state.user);
     useEffect(()=>{
         if(isLogin){
             navigate('/');

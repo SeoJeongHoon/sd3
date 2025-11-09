@@ -1,23 +1,22 @@
 import {useState} from 'react';
-import {useNavigate} from 'react-router';
 import {useMainStore} from '../store/mainStore';
 //import {axiosInstance} from '../api/axiosInstance';
 //import axios from 'axios';
 export default function Signin(){
-    const setLogin=useMainStore((state)=>state.setLogin);
-    const navigate=useNavigate();
+    const setLoginT=useMainStore((state)=>state.setLoginT);
+    //const setLogin=useMainStore((state)=>state.setLogin);
     const [email, setEmail]=useState('');
     const [password, setPassword]=useState('');
-    const handleLogin=(e: React.FormEvent<HTMLFormElement>)=>{
+    const handleLogin= async (e: React.FormEvent<HTMLFormElement>)=>{
         e.preventDefault();
         /*
         try{  
             const{data}=await axiosInstance.post('/login', {email, password});
-            console.log(data);
+            //console.log(data);
+            setLogin(data.user, data.accessToken);
             */
-            setLogin();
+            setLoginT();
             console.log('signin');
-            navigate('/');
             /*
         } 
         catch(error){
