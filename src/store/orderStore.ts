@@ -1,65 +1,103 @@
 import {create} from 'zustand';
 interface OrderStoreState{
-    dinners: string[];
-    styles: string[];
-    detail: string[];
-    orderlist: OrderBlock[];
-    detaillist: side[];
-    addOrderlist: (neworder: Menu[]) =>void;
-    dinnermenu: DinnerDetail[],
-    detailcount: side[];
-    calculateSideOptionTotals: (orderBlock: OrderBlock) =>void;
-    inventory: InventoryItem[];
-    updateInventory: (newItems: InventoryItem[])=>void;
+    dinners: string[];//디너 목록. 장기적으로는 dinnermenu에 흡수
+    styles: string[];//스타일 목록
+    dinnermenu: DinnerDetail[],//디너 구성
+
+    orderlist: OrderBlock[];//주문목록들
+    addOrderlist: (neworder: Menu[], day: Date) =>void;//주문 구성하기. 주문목록에 추가
+    stock: StockItem[];//진짜 재고. 이름, 현재 재고, 예약 재고
+    updateStock: (newStock: item[])=>void;//재고 업데이트
+
+
+    inventory: InventoryItem[];//이게 진짜 재고. item으로 바꿀 것. 이거는 9개 다 해놓는다. 숫자 하나 더 추가
+    detailcount: side[];//재고에서 예정 물량. 필요없을수도?
+    detaillist: side[];//넌 뭐냐
+
+    calculateSideOptionTotals: (orderBlock: OrderBlock) =>void;    
+    //updateInventory: (newItems: InventoryItem[])=>void;
     deductInventory: () =>void;
     markOrderAsDone: (orderId: number) => void;
+
+    detail: string[];//세부 메뉴 목록. 필요없을지도? inventory에 흡수
 }
 export const useOrderStore=create<OrderStoreState>((set)=>({
     dinners: ['발렌타인', '프렌치', '잉글리시', '샴페인 축제'], 
     styles: ['심플', '그랜드', '디럭스'], 
-    detail: ['스테이크', '와인', '커피', '샐러드', '에그 스크램블', '베이컨', '빵', '샴페인', '바게트빵'],
-    orderlist: [],
-    detaillist: [] as side[],
-    addOrderlist: (neworder)=>{set((state)=>({...state, orderlist: [ ...state.orderlist, {id: new Date().getTime(), neworder, done: false}]}))}, 
-    
     dinnermenu: [
-    {
-        name: "발렌타인",
-        items: [
-            { name: "와인", quantity: 1 },
-            { name: "스테이크", quantity: 1 }
-        ]
-    },
-    {
-        name: "프렌치",
-        items: [
-            { name: "커피", quantity: 1 },
-            { name: "와인", quantity: 1 },
-            { name: "샐러드", quantity: 1 },
-            { name: "스테이크", quantity: 1 }
-        ]
-    },
-    {
-        name: "잉글리시",
-        items: [
-            { name: "에그", quantity: 1 },
-            { name: "베이컨", quantity: 1 },
-            { name: "빵", quantity: 1 },
-            { name: "스테이크", quantity: 1 }
-        ]
-    },
-    {
-        name: "샴페인 축제",
-        items: [
-            { name: "샴페인", quantity: 1 },
-            { name: "바게트", quantity: 4 }, 
-            { name: "커피", quantity: 1 },
-            { name: "와인", quantity: 1 },
-            { name: "스테이크", quantity: 1 }
-        ]
-    }
+        {name: "발렌타인", items: [{ name: "와인", quantity: 1 }, { name: "스테이크", quantity: 1 }]},
+        {name: "프렌치", items: [{ name: "커피", quantity: 1 }, { name: "와인", quantity: 1 }, { name: "샐러드", quantity: 1 }, { name: "스테이크", quantity: 1 }]},
+        {name: "잉글리시", items: [{ name: "에그", quantity: 1 }, { name: "베이컨", quantity: 1 }, { name: "빵", quantity: 1 }, { name: "스테이크", quantity: 1 }]},
+        {name: "샴페인 축제", items: [{ name: "샴페인", quantity: 1 }, { name: "바게트", quantity: 4 }, { name: "커피", quantity: 1 }, { name: "와인", quantity: 1 }, { name: "스테이크", quantity: 1 }]}
     ],
+
+    orderlist: [],
+    addOrderlist: (neworder, day)=>{set((state)=>({...state, orderlist: [ ...state.orderlist, {id: new Date().getTime(), neworder, day: day, done: false}]}))}, 
     
+    stock: [ 
+        { name: '스테이크', current: 10 , reservation: 0},
+        { name: '와인', current: 10 , reservation: 0},
+        { name: '커피', current: 10 , reservation: 0},
+        { name: '샐러드', current: 10 , reservation: 0},
+        { name: '에그 스크램블', current: 10 , reservation: 0},
+        { name: '베이컨', current: 10 , reservation: 0},
+        { name: '빵', current: 10 , reservation: 0},
+        { name: '샴페인', current: 10 , reservation: 0},
+        { name: '바게트빵', current: 10 , reservation: 0},
+    ] as StockItem[],
+
+    updateStock: (newStock)=>{
+        set(
+            (state)=>({...state, stock: state.stock.map((item)=>(
+                {...item, current: (newStock.find((item2)=>item2.name===item.name) ? item.current+(newStock.find((item2)=>item2.name===item.name).quantity) : item.current)}))})
+        )
+    },
+
+    // updateInventory: (newItems) => {
+    //      set(state => {
+    //          const currentInventoryMap = new Map(state.inventory.map(i => [i.name, i.num]));
+            
+    //          // newItems의 수량만큼 현재 재고에 더합니다.
+    //          newItems.forEach(newItem => {
+    //              const current = currentInventoryMap.get(newItem.name) || 0;
+    //              currentInventoryMap.set(newItem.name, current + newItem.num);
+    //          });
+            
+    //          // Map을 다시 배열로 변환
+    //          const updatedInventory = Array.from(currentInventoryMap, ([name, num]) => ({ name, num }));
+            
+    //          return { inventory: updatedInventory };
+    //      });
+    //  },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    detail: ['스테이크', '와인', '커피', '샐러드', '에그 스크램블', '베이컨', '빵', '샴페인', '바게트빵'],
+    detaillist: [] as side[],
     detailcount: [] as side[],
     
     calculateSideOptionTotals: (orderBlock)=>{
@@ -94,22 +132,7 @@ export const useOrderStore=create<OrderStoreState>((set)=>({
         { name: '바게트빵', num: 10 },
     ] as InventoryItem[],
    
-    updateInventory: (newItems) => {
-         set(state => {
-             const currentInventoryMap = new Map(state.inventory.map(i => [i.name, i.num]));
-            
-             // newItems의 수량만큼 현재 재고에 더합니다.
-             newItems.forEach(newItem => {
-                 const current = currentInventoryMap.get(newItem.name) || 0;
-                 currentInventoryMap.set(newItem.name, current + newItem.num);
-             });
-            
-             // Map을 다시 배열로 변환
-             const updatedInventory = Array.from(currentInventoryMap, ([name, num]) => ({ name, num }));
-            
-             return { inventory: updatedInventory };
-         });
-     },
+    
      deductInventory: () => {
         set(state => {
             const totalsToDeduct = state.detailcount; // calculateSideOptionTotals로 계산된 총합

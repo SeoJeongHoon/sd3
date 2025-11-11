@@ -23,7 +23,7 @@ export const useMainStore=create<MainStoreState>((set)=>({
     isAdmin: false,//user에 흡수 예정
     setLoginT: ()=> set({isLogin: true}),//setAuth에 흡수 예정
     setAdmin: ()=> set({isAdmin: true}),//setAuth에 흡수 예정
-    setLogoutT: ()=>set({isLogin: false}),
-    setNotAdmin: ()=> set({isAdmin: false})
+    setLogoutT: ()=>set({isLogin: false}),//unsetAuth에 흡수 예정
+    setNotAdmin: ()=> set({isAdmin: false})//실제로는 필요없음
 }))
 

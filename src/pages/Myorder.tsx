@@ -32,7 +32,7 @@ export default function Myorder(){
                                     <li key={index2} className='item'>{neworderdetail.name}+{neworderdetail.num}</li>
                         ))}</ul>/{neworder.num}
                     </li>))
-            }</ul>{orderblock.done?'완료':<button value={orderblock.id} onClick={doneHandler}>미완료</button>}
+            }</ul>{orderblock.day.toLocaleDateString('ko-KR')}/{orderblock.done?'완료':<button value={orderblock.id} onClick={doneHandler}>미완료</button>}
         </li>))
         }
         </ul>
