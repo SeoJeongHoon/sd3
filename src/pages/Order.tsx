@@ -10,19 +10,16 @@ export default function Order(){
     //const detail=useOrderStore((state)=>state.detail);
     const addOrderlist=useOrderStore((state)=>state.addOrderlist);
     const dinnermenu=useOrderStore((state)=>state.dinnermenu);
+    //const stock=useOrderStore((state)=>state.stock);
+    const checkStock=useOrderStore((state)=>state.checkStock);
 
     const [choice, setChoice]=useState<choicetype>({n: 0, dinner: '', style: '', detail: [], num: 0});
     const [no, setNo]=useState(1);
     
-    
-    
     const dinnerChange=(e: React.MouseEvent<HTMLButtonElement>)=>{e.preventDefault(); 
         setChoice((choice)=>({...choice, detail: []}));
         setChoice((choice)=>({...choice, dinner: (e.target.name)}));//디너 이름 확정
-        console.log(choice.dinner);
-        console.log('앞에 디너 있어야함');
         const items=dinnermenu.find((menu)=>menu.name===e.target.name); //확정된 디너를 가지고 바꾸도록 변경
-        console.log(items);
         items.items.map((item)=>(setChoice((choice)=>({...choice, detail: [...choice.detail, {name: item.name, num: item.quantity}]}))));
         };
     
@@ -97,7 +94,10 @@ export default function Order(){
 
     const handleSubmit=(e: React.FormEvent<HTMLFormElement>)=>{
         e.preventDefault();
-        //샴페인 디너와 심플 불가 처리
+        if(choice.dinner==='샴페인 축제' && choice.style==='심플'){
+            alert('샴페인 축제 디너는 그랜드 또는 디럭스 스타일로만 주문 가능합니다.');
+            return;
+        }
         if((choice.dinner)&&(choice.style)&&(choice.num>0)){
         addChoose({ ...choice, n: no });
         setChoice({n: 0, dinner: '', style:  '', detail: [], num: 0});
@@ -109,7 +109,7 @@ export default function Order(){
 
     const finalSubmit=(e: React.MouseEvent<HTMLButtonElement>)=>{e.preventDefault(); 
         if(choose.length<=0) return;
-        //재고 확인해야함. 세부항목 집계
+        checkStock(choose.flatMap((menu)=>(menu.detail)));//여러 메뉴에서 중복되는 세부메뉴 중복으로 계산 안 됨. 개수 설정하면 곱해야
         addOrderlist(choose, new Date(day)); setChoose([])};    
 
     const removemenu=(e: React.MouseEvent<HTMLButtonElement>)=>{e.preventDefault(); 

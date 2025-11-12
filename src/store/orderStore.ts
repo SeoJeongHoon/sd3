@@ -8,14 +8,16 @@ interface OrderStoreState{
     addOrderlist: (neworder: Menu[], day: Date) =>void;//주문 구성하기. 주문목록에 추가
     stock: StockItem[];//진짜 재고. 이름, 현재 재고, 예약 재고
     updateStock: (newStock: item[])=>void;//재고 업데이트
-
+    checkStock: (newStock: side[])=>void;
+    changecurres: (newStock: side[])=>void;
+    orderlistdone: (id: number)=>void;
 
     inventory: InventoryItem[];//이게 진짜 재고. item으로 바꿀 것. 이거는 9개 다 해놓는다. 숫자 하나 더 추가
     detailcount: side[];//재고에서 예정 물량. 필요없을수도?
     detaillist: side[];//넌 뭐냐
 
     calculateSideOptionTotals: (orderBlock: OrderBlock) =>void;    
-    //updateInventory: (newItems: InventoryItem[])=>void;
+    updateInventory: (newItems: InventoryItem[])=>void;
     deductInventory: () =>void;
     markOrderAsDone: (orderId: number) => void;
 
@@ -27,7 +29,7 @@ export const useOrderStore=create<OrderStoreState>((set)=>({
     dinnermenu: [
         {name: "발렌타인", items: [{ name: "와인", quantity: 1 }, { name: "스테이크", quantity: 1 }]},
         {name: "프렌치", items: [{ name: "커피", quantity: 1 }, { name: "와인", quantity: 1 }, { name: "샐러드", quantity: 1 }, { name: "스테이크", quantity: 1 }]},
-        {name: "잉글리시", items: [{ name: "에그", quantity: 1 }, { name: "베이컨", quantity: 1 }, { name: "빵", quantity: 1 }, { name: "스테이크", quantity: 1 }]},
+        {name: "잉글리시", items: [{ name: "에그 스크램블", quantity: 1 }, { name: "베이컨", quantity: 1 }, { name: "빵", quantity: 1 }, { name: "스테이크", quantity: 1 }]},
         {name: "샴페인 축제", items: [{ name: "샴페인", quantity: 1 }, { name: "바게트", quantity: 4 }, { name: "커피", quantity: 1 }, { name: "와인", quantity: 1 }, { name: "스테이크", quantity: 1 }]}
     ],
 
@@ -52,23 +54,51 @@ export const useOrderStore=create<OrderStoreState>((set)=>({
                 {...item, current: (newStock.find((item2)=>item2.name===item.name) ? item.current+(newStock.find((item2)=>item2.name===item.name).quantity) : item.current)}))})
         )
     },
+    checkStock: (newStock)=>{
+        set(
+            (state)=>({...state, stock: state.stock.map((item)=>(
+                {...item, reservation: (newStock.find((item2)=>item2.name===item.name) ? item.reservation+(newStock.find((item2)=>item2.name===item.name).num) : item.reservation)
+                    
+                }
+            ))})
+        )
+    },
+    changecurres: (newStock)=>{
+        set(
+            (state)=>({...state, stock: state.stock.map((item)=>(
+                {...item, reservation: (newStock.find((item2)=>item2.name===item.name) ? item.reservation-(newStock.find((item2)=>item2.name===item.name).num) : item.reservation), 
+                    current: (newStock.find((item2)=>item2.name===item.name) ? item.current-(newStock.find((item2)=>item2.name===item.name).num) : item.current)
+                    
+                }
+            ))})
+        )
+    },
 
-    // updateInventory: (newItems) => {
-    //      set(state => {
-    //          const currentInventoryMap = new Map(state.inventory.map(i => [i.name, i.num]));
+
+
+    orderlistdone: (id)=>{
+        set(
+            (state)=>({...state, orderlist: state.orderlist.map((block)=>(
+                block.id===id? {...block, done: true}: block
+            ))})
+        )
+    },
+    updateInventory: (newItems) => {
+         set(state => {
+             const currentInventoryMap = new Map(state.inventory.map(i => [i.name, i.num]));
             
-    //          // newItems의 수량만큼 현재 재고에 더합니다.
-    //          newItems.forEach(newItem => {
-    //              const current = currentInventoryMap.get(newItem.name) || 0;
-    //              currentInventoryMap.set(newItem.name, current + newItem.num);
-    //          });
+             // newItems의 수량만큼 현재 재고에 더합니다.
+             newItems.forEach(newItem => {
+                 const current = currentInventoryMap.get(newItem.name) || 0;
+                 currentInventoryMap.set(newItem.name, current + newItem.num);
+             });
             
-    //          // Map을 다시 배열로 변환
-    //          const updatedInventory = Array.from(currentInventoryMap, ([name, num]) => ({ name, num }));
+             // Map을 다시 배열로 변환
+             const updatedInventory = Array.from(currentInventoryMap, ([name, num]) => ({ name, num }));
             
-    //          return { inventory: updatedInventory };
-    //      });
-    //  },
+             return { inventory: updatedInventory };
+         });
+     },
 
 
 

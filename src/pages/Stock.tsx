@@ -25,7 +25,7 @@ export default function Stock(){
                     <label className='item'><input type='number' name={item.name} value={input.find((item2)=>item2.name===item.name)?.quantity} onChange={handleInputChange}/></label> 
                     <label className='item s'>가용: {item.current-item.reservation}</label></li>))}
             </ul>
-            <button type='submit'>summit</button></form>
+            <button type='submit'>submit</button></form>
         </>
     );
 }
